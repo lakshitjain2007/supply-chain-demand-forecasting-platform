@@ -1,0 +1,16 @@
+node_modules/
+tf_env/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+.env
+
+uploads/*
+model_outputs/*
+
+.git/
+.gitignore
+
+npm-debug.log*

@@ -1,24 +1,36 @@
-# Logs
-logs
-*.log
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+tf_env/
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Generated ML outputs
+backend/model_outputs/
+
+# Uploaded data
+backend/uploads/
+
+# Local build/cache files
+backend/.pytest_cache/
+frontend/dist/
+frontend/.vite/
+
+# OS / editor
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+.vscode/
+.idea/
