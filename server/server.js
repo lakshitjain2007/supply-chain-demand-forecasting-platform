@@ -1,81 +1,158 @@
-import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import express from "express";
+import cors from "cors";
+import dotenv from "dotenv";
+import path from "path";
+import fs from "fs";
 
-import { connectDB } from './config/db.js';
-import { seedDatabaseIfEmpty } from './seedData.js';
-
-import uploadRoutes from './routes/uploadRoutes.js';
-import forecastRoutes from './routes/forecastRoutes.js';
-import clusteringRoutes from './routes/clusteringRoutes.js';
-import inventoryRoutes from './routes/inventoryRoutes.js';
-import orderRoutes from './routes/orderRoutes.js';
-import emailRoutes from './routes/emailRoutes.js';
-import chatRoutes from './routes/chatRoutes.js';
+import forecastRoute from "./route/forecastRoute.js";
+import clusteringRoute from "./route/clusteringRoute.js";
+import uploadRoute from "./route/uploadRoute.js";
+import purchaseOrderRoute from "./route/purchaseOrderRoute.js";
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-
 const app = express();
+
 const PORT = process.env.PORT || 5000;
 
-// Middleware
-app.use(cors({ origin: '*' }));
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 
-// Static uploads folder
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+/* ============================================================
+   MIDDLEWARE
+   ============================================================ */
 
-// API Routes
-app.use('/api/upload', uploadRoutes);
-app.use('/api/forecast', forecastRoutes);
-app.use('/api/clustering', clusteringRoutes);
-app.use('/api/inventory', inventoryRoutes);
-app.use('/api/orders', orderRoutes);
-app.use('/api/email', emailRoutes);
-app.use('/api/ai/chat', chatRoutes);
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true
+  })
+);
 
-// Health check endpoint
-app.get('/api/health', (req, res) => {
-  res.json({
-    status: 'online',
-    version: '1.0.0',
-    timestamp: new Date().toISOString(),
-    services: {
-      server: 'Express.js Node.js',
-      database: 'MongoDB',
-      mlEngine: 'Python Pretrained Inference (Agglomerative Clustering & GradientBoosting)',
-      aiChat: 'Google Gemini 1.5 Flash Copilot'
-    }
-  });
-});
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(
+  "/api/upload",
+  uploadRoute
+);
 
-// Error handling middleware
-app.use((err, req, res, _next) => {
-  console.error('[ServerError]', err.stack);
-  res.status(500).json({
-    success: false,
-    message: err.message || 'Internal Server Error'
-  });
-});
 
-// Start server
-async function startServer() {
-  await connectDB();
-  await seedDatabaseIfEmpty();
+/* ============================================================
+   UPLOAD DIRECTORY
+   ============================================================ */
 
-  app.listen(PORT, () => {
-    console.log(`=======================================================`);
-    console.log(`🚀 Nexus MERN Backend Server running on http://localhost:${PORT}`);
-    console.log(`🤖 Python ML Pretrained Model Engine connected`);
-    console.log(`✨ Gemini AI Copilot API ready`);
-    console.log(`=======================================================`);
+const uploadDir = path.resolve(
+  process.cwd(),
+  process.env.UPLOAD_DIR || "./uploads"
+);
+
+if (!fs.existsSync(uploadDir)) {
+  fs.mkdirSync(uploadDir, {
+    recursive: true
   });
 }
 
-startServer();
+
+/* ============================================================
+   HEALTH CHECK
+   ============================================================ */
+
+app.get("/api/health", (req, res) => {
+
+  res.json({
+    success: true,
+    message: "Supply Chain Forecasting API is running",
+    server: "online",
+    mongodb: "not_required"
+  });
+
+});
+
+
+/* ============================================================
+   FORECAST API
+   ============================================================ */
+
+app.use(
+  "/api/forecast",
+  forecastRoute
+);
+
+/* ============================================================
+   CLUSTERING API
+   ============================================================ */
+
+app.use(
+  "/api/clustering",
+  clusteringRoute
+);
+
+app.use("/api/upload", uploadRoute);
+
+app.use(
+  "/api/purchase-orders",
+  purchaseOrderRoute
+);
+
+/* ============================================================
+   ROOT
+   ============================================================ */
+
+app.get("/", (req, res) => {
+
+  res.json({
+    message: "Supply Chain Demand Forecasting API",
+    status: "running"
+  });
+
+});
+
+
+/* ============================================================
+   404 HANDLER
+   ============================================================ */
+
+app.use((req, res) => {
+
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`
+  });
+
+});
+
+
+/* ============================================================
+   ERROR HANDLER
+   ============================================================ */
+
+app.use((err, req, res, next) => {
+
+  console.error("Backend error:", err);
+
+  res.status(500).json({
+    success: false,
+    message: err.message || "Internal server error"
+  });
+
+});
+
+
+/* ============================================================
+   START SERVER
+   ============================================================ */
+
+app.listen(PORT, () => {
+
+  console.log("");
+  console.log("======================================");
+  console.log(" Supply Chain Forecasting Backend");
+  console.log("======================================");
+  console.log(` Server:  http://localhost:${PORT}`);
+  console.log(` Health:  http://localhost:${PORT}/api/health`);
+  console.log(` Forecast: http://localhost:${PORT}/api/forecast`);
+  console.log(" MongoDB: Not required");
+  console.log("======================================");
+  console.log("");
+
+});
+
+

@@ -1,20 +1,22 @@
 {
-  "name": "nexus-supply-server",
+  "name": "supply-chain-forecasting-backend",
   "version": "1.0.0",
-  "description": "Express.js REST API backend with MongoDB & Python ML Pretrained Model Runner",
+  "description": "Backend API for Supply Chain Demand Forecasting Platform",
   "main": "server.js",
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "nodemon server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "csv-parser": "^3.2.0",
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2",
-    "mongoose": "^8.9.5",
-    "multer": "^1.4.5-lts.1",
-    "nodemailer": "^6.10.0"
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.0",
+    "multer": "^2.3.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
   }
 }
