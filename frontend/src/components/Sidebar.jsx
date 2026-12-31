@@ -4,11 +4,8 @@ import {
   LayoutDashboard,
   TrendingUp,
   Network,
-  Boxes,
   ShoppingCart,
-  FileText,
   Bell,
-  Store,
   Upload,
   Zap,
   MessageSquareText,
@@ -67,18 +64,6 @@ const navigation = [
 
     items: [
       {
-        id: "stores",
-        label: "Store Management",
-        icon: Store,
-      },
-
-      {
-        id: "inventory",
-        label: "Inventory Dashboard",
-        icon: Boxes,
-      },
-
-      {
         id: "orders",
         label: "PO Recommendations",
         icon: ShoppingCart,
@@ -91,12 +76,6 @@ const navigation = [
     section: "INSIGHTS",
 
     items: [
-      {
-        id: "reports",
-        label: "Reports",
-        icon: FileText,
-      },
-
       {
         id: "notifications",
         label: "Notifications",

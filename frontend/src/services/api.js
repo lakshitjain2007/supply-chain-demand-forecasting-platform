@@ -163,29 +163,11 @@ export async function getClusters() {
 
 
 // ============================================================
-// INVENTORY
-// ============================================================
-
-export async function getInventory() {
-  return apiRequest("/inventory");
-}
-
-
-// ============================================================
 // PURCHASE ORDER RECOMMENDATIONS
 // ============================================================
 
 export async function getPurchaseOrders() {
   return apiRequest("/purchase-orders");
-}
-
-
-// ============================================================
-// REPORTS
-// ============================================================
-
-export async function getReports() {
-  return apiRequest("/reports");
 }
 
 
@@ -211,9 +193,7 @@ const api = {
   getForecast,
   getEvaluation,
   getClusters,
-  getInventory,
   getPurchaseOrders,
-  getReports,
 };
 
 export default api;

@@ -31,15 +31,11 @@ const pageLabels = {
 
   "ai-insights": "AI Forecast Assistant",
 
-  stores: "Store Management",
-
-  inventory: "Inventory Dashboard",
-
   orders: "PO Recommendations",
 
-  reports: "Reports",
-
   notifications: "Notifications",
+
+  "email-settings": "Email Settings",
 
   upload: "Data Input",
 };
@@ -304,17 +300,8 @@ function PagePlaceholder({
 
   const titles = {
 
-    stores:
-      "Store Management",
-
-    inventory:
-      "Inventory Dashboard",
-
     orders:
       "PO Recommendations",
-
-    reports:
-      "Reports",
 
     notifications:
       "Notifications",
@@ -328,17 +315,8 @@ function PagePlaceholder({
 
   const descriptions = {
 
-    stores:
-      "Manage and inspect store-level information.",
-
-    inventory:
-      "Monitor inventory demand and stock requirements.",
-
     orders:
       "Generate purchase order recommendations.",
-
-    reports:
-      "Review forecasting and supply-chain reports.",
 
     notifications:
       "View system and forecasting notifications.",
