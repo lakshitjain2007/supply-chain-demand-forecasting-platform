@@ -1,30 +1,21 @@
+import { API_BASE_URL } from "../services/api";
 import React, { useEffect, useState } from "react";
 import {
   ShoppingCart,
   RefreshCw,
   FileText,
   AlertCircle,
-  Mail,
   Download,
 } from "lucide-react";
 
 
-const API_BASE = import.meta.env.VITE_API_URL.replace(/\/api$/, "");
+const API_BASE = API_BASE_URL.replace(/\/api$/, "");
 
 function PORecommendations() {
 
   const [purchaseOrders, setPurchaseOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const [emailSending, setEmailSending] =
-  useState(false);
-
-  const [emailMessage, setEmailMessage] =
-  useState("");
-
-  const [emailError, setEmailError] =
-  useState("");
 
   const [currentPage, setCurrentPage] =
   useState(1);
@@ -170,7 +161,7 @@ const downloadPurchaseOrderPDF = async () => {
   try {
 
     const response = await fetch(
-      `${import.meta.env.VITE_API_URL}/purchase-orders/pdf`
+      `${API_BASE_URL}/purchase-orders/pdf`
     );
 
     if (!response.ok) {
@@ -215,67 +206,6 @@ const downloadPurchaseOrderPDF = async () => {
   }
 };
 
-async function handleEmailManager() {
-
-  setEmailSending(true);
-  setEmailMessage("");
-  setEmailError("");
-
-  try {
-
-    const response =
-      await fetch(
-        `${import.meta.env.VITE_API_URL}/purchase-orders/email-manager`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          }
-        }
-      );
-
-    const data =
-      await response.json();
-
-    if (
-      !response.ok ||
-      !data.success
-    ) {
-      throw new Error(
-        data.message ||
-        "Failed to email manager."
-      );
-    }
-
-    setEmailMessage(
-      `Weekly summary and PO report sent successfully to ${data.recipient}.`
-    );
-
-    setEmailError("");
-
-  } catch (error) {
-
-    console.error(
-      "Email manager error:",
-      error
-    );
-    
-    setEmailMessage("");
-
-    setEmailError(
-      error.message ||
-      "Failed to email manager."
-    );
-
-  } finally {
-
-    setEmailSending(false);
-
-  }
-
-};
-
-
   /* ============================================================
      PAGE
   ============================================================ */
@@ -291,7 +221,7 @@ async function handleEmailManager() {
       <div className="page-title">
 
         <h1>
-          Purchase Order Recommendations
+          Purchase orders
         </h1>
 
         <p>
@@ -322,12 +252,11 @@ async function handleEmailManager() {
             </span>
 
             <h2>
-              Weekly PO Recommendations
+              Weekly recommendations
             </h2>
 
             <p>
-              Recommended order quantities for
-              each store and procurement week.
+              Review the quantities by store before you download the PDF.
             </p>
 
           </div>
@@ -358,7 +287,7 @@ async function handleEmailManager() {
 
             {loading
               ? "Loading..."
-              : "Refresh Recommendations"}
+              : "Refresh"}
 
           </button>
 
@@ -366,40 +295,13 @@ async function handleEmailManager() {
             type="button"
             onClick={downloadPurchaseOrderPDF}
             className="download-po-button"
+          disabled={loading || !purchaseOrders.length}
           >
             <Download size={16} />
-            Download PO PDF
+            Download PDF
           </button>
 
-          <button
-          type="button"
-          className="email-manager-button"
-          onClick={handleEmailManager}
-          disabled={emailSending}
-        >
-          <Mail size={16} />
-
-          {emailSending
-            ? "Sending..."
-            : "Email Manager"
-          }
-        </button>
-
         </div>
-
-        
-        {emailMessage && (
-          <div className="email-manager-success">
-            ✓ {emailMessage}
-          </div>
-        )}
-
-        {emailError && (
-          <div className="email-manager-error">
-            {emailError}
-          </div>
-        )}
-
 
         {/* ====================================================
             ERROR

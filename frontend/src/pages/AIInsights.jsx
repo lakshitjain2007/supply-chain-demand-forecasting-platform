@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../services/api";
 import React, { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -19,7 +20,7 @@ import {
 ============================================================ */
 
 const API_BASE =
-  import.meta.env.VITE_API_URL.replace(/\/api$/, "");
+  API_BASE_URL.replace(/\/api$/, "");
 
 
 /* ============================================================

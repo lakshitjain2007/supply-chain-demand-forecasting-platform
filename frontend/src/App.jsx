@@ -7,12 +7,10 @@ import Clustering from "./pages/Clustering";
 import DemandForecasting from "./pages/DemandForecasting";
 import DataInput from "./pages/DataInput";
 import PORecommendations from "./pages/PORecommendations";
-import EmailSettings from "./pages/EmailSettings";
 
 const pages = {
   dashboard: Dashboard, forecasting: DemandForecasting, clustering: Clustering,
   "ai-insights": AIInsights, orders: PORecommendations, upload: DataInput,
-  "email-settings": EmailSettings,
 };
 
 export default function App() {
@@ -20,7 +18,7 @@ export default function App() {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
   const Page = pages[active];
-  const label = links.find(item => item.id === active)?.label || "New analysis";
+  const label = links.find(item => item.id === active)?.label || "New forecast";
 
   function closeMenu() {
     setOpen(false);
@@ -48,15 +46,15 @@ export default function App() {
         <header className="nx-top">
           <button ref={toggle} className="nx-menu" onClick={() => setOpen(true)}
             aria-expanded={open} aria-controls="nav" aria-label="Open navigation"><Menu /></button>
-          <span className="nx-crumb">Workspace</span>
+          <span className="nx-crumb">Supply planning</span>
           <strong>{label}</strong>
           {active !== "upload" && <button className="nx-cta" onClick={() => navigate("upload")}>
-            <Upload size={16} /> New analysis
+            <Upload size={16} /> New forecast
           </button>}
         </header>
-        <div className="nx-content">
+        <main className="nx-content">
           <Page navigate={navigate} />
-        </div>
+        </main>
       </div>
     </div>
   );

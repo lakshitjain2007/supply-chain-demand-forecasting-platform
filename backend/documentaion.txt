@@ -48,7 +48,7 @@ Here is the comprehensive architecture guide, complete project flow, and fronten
 
 The system is a **hybrid full-stack AI/ML platform** combining:
 1. **Frontend (SPA):** Modern React (Vite) dashboard with Chart.js visualizations, responsive tables, and markdown-enabled AI chat.
-2. **Backend API Gateway & Orchestrator:** Node.js + Express 5 (ES Modules) handling file uploads, orchestrating multi-model ML pipelines, generating PDF reports, and emailing stakeholders.
+2. **Backend API Gateway & Orchestrator:** Node.js + Express 5 (ES Modules) handling file uploads, orchestrating multi-model ML pipelines and generating downloadable PDF reports.
 3. **ML Inference Engine:** Python time-series & clustering suite (XGBoost, LSTM Neural Networks via TensorFlow/Keras, Facebook Prophet, Scikit-Learn Hierarchical Clustering).
 4. **Generative AI Layer:** Google Gemini API (`@google/genai`, model `gemini-2.5-flash-lite`) providing automated executive insights and an interactive supply chain conversational assistant.
 5. **Output & Data Layer:** Local JSON/CSV file-based data lake structured under `model_outputs/`.
@@ -67,7 +67,6 @@ The system is a **hybrid full-stack AI/ML platform** combining:
                │  - Pipeline Orchestrator                │
                │  - PO Calculation Engine                │
                │  - PDF Report Generator (PDFKit)        │
-               │  - SMTP Mailer (Nodemailer)             │
                │  - Gemini AI Connector                  │
                └─────────┬──────────────────────┬────────┘
                          │                      │
@@ -114,25 +113,23 @@ Demand Forecasting Platform/
 │       │   ├── DataInput.jsx              # CSV file uploader
 │       │   ├── DemandForecasting.jsx      # XGBoost vs LSTM vs Prophet comparisons
 │       │   ├── Clustering.jsx             # Store segmentation & dendrograms
-│       │   ├── PORecommendations.jsx      # PO tables, PDF download, Email manager
+│       │   ├── PORecommendations.jsx      # PO tables, PDF download
 │       │   ├── AIInsights.jsx             # Conversational Gemini assistant
-│       │   └── EmailSettings.jsx          # Manager email & SMTP preferences
 │       └── services/
 │           └── api.js                     # Centralized fetch client
 │
 ├── server/                                # NODE.JS BACKEND
 │   ├── package.json
 │   ├── server.js                          # Express entry, middleware, CORS
-│   ├── .env                               # Secrets (GEMINI_API_KEY, SMTP, PORT)
+│   ├── .env                               # Secrets (GEMINI_API_KEY, PORT)
 │   ├── uploads/                           # Ingested CSV files
 │   ├── route/
 │   │   ├── uploadRoute.js                 # POST /api/upload (triggers full pipeline)
 │   │   ├── forecastRoute.js               # GET /api/forecast, GET /api/forecast/:model
 │   │   ├── clusteringRoute.js             # GET /api/clustering
-│   │   ├── purchaseOrderRoute.js          # GET /api/purchase-orders, /pdf, /email-manager
+│   │   ├── purchaseOrderRoute.js          # GET /api/purchase-orders, /pdf
 │   │   ├── aiAssistantRoute.js            # POST /api/ai-assistant/ask
 │   │   ├── chartInsightRoute.js           # GET /api/ai-assistant/chart-insights
-│   │   └── emailSettingsRoute.js          # GET/POST /api/email-settings
 │   └── services/
 │       ├── pipelineService.js             # Spawns Python scripts sequentially
 │       ├── forecastService.js             # Normalizes & aggregates forecast data
@@ -140,8 +137,6 @@ Demand Forecasting Platform/
 │       ├── purchaseOrderPdfService.js     # Creates downloadable/attachable PDF
 │       ├── aiAssistantService.js          # Gemini RAG & interactive prompt builder
 │       ├── chartInsightService.js         # Generates chart summaries via Gemini
-│       ├── emailService.js                # Dispatches manager emails with PDF
-│       ├── emailSettingsService.js        # Reads/writes email preferences
 │       └── pythonBridge.js                # Generic child_process runner
 │
 ├── python_ml/                             # ML MODELS & RUNNERS
@@ -164,7 +159,6 @@ Demand Forecasting Platform/
     ├── hierarchical/                      # hierarchical_clustering_result.json, scatter, dendrogram
     ├── purchase_orders/                   # weekly_po.json, weekly_po.csv, report.pdf
     ├── ai_insights/                       # chart_insights.json
-    └── settings/                          # email_settings.json
 ```
 
 ---
@@ -199,7 +193,7 @@ Demand Forecasting Platform/
 - **Forecasting View:** Frontend calls `GET /api/forecast` to compare models side-by-side.
 - **Clustering View:** Frontend calls `GET /api/clustering` for store grouping & scatter distributions.
 - **PO Management:** Frontend calls `GET /api/purchase-orders` to inspect recommendations.
-- **PDF & Email:** User can click *Download PDF* (`GET /api/purchase-orders/pdf`) or *Email Manager* (`POST /api/purchase-orders/email-manager`), which uses Nodemailer to dispatch a formatted PDF report.
+- **PDF:** Download the purchase order report with `GET /api/purchase-orders/pdf`.
 - **AI Chat:** User asks questions in `AIInsights.jsx` $\to$ `POST /api/ai-assistant/ask` $\to$ Gemini responds with domain context.
 
 ---
@@ -260,7 +254,7 @@ Here is the exact architectural breakdown of my application:
   - Data Input (Uploads 3 CSVs: sales history, holiday calendar, current inventory status)
   - Demand Forecasting (Model comparisons: XGBoost vs LSTM vs Prophet)
   - Store Clustering (Hierarchical clustering scatter & dendrogram visualization)
-  - Purchase Order Recommendations (Calculates recommended restock order per store, streams PDF report via PDFKit, sends manager email via SMTP)
+  - Purchase Order Recommendations (Calculates recommended restock order per store, streams PDF report via PDFKit)
   - AI Forecast Assistant (Interactive supply chain assistant powered by Gemini)
 - **API Communication:** Communicates with backend using a base URL configured in `import.meta.env.VITE_API_URL` (currently `http://localhost:5000/api`).
 
@@ -276,9 +270,8 @@ Here is the exact architectural breakdown of my application:
   - Runs XGBoost -> LSTM -> Prophet -> Hierarchical Clustering -> Purchase Order Generator sequentially.
   - Persists JSON & CSV outputs into a shared `model_outputs/` directory.
   - Calls Google Gemini API (`@google/genai`, model `gemini-2.5-flash-lite`) to generate automated chart insights.
-- **Reporting & Mail:**
+- **Reporting:**
   - Generates PO PDFs dynamically using `pdfkit`.
-  - Sends emails using `nodemailer` (SMTP).
 
 ### 3. PROJECT FOLDER STRUCTURE
 ```text
@@ -287,7 +280,7 @@ Root/
 ├── server/                       # Node Express backend
 │   ├── server.js
 │   ├── route/                    # uploadRoute, forecastRoute, clusteringRoute, purchaseOrderRoute, aiAssistantRoute
-│   ├── services/                 # pipelineService, poService, forecastService, purchaseOrderPdfService, emailService, aiAssistantService
+│   ├── services/                 # pipelineService, poService, forecastService, purchaseOrderPdfService, aiAssistantService
 │   └── uploads/                  # Temporary CSV storage
 ├── python_ml/                    # Python ML scripts & model files
 │   ├── xgboost/ (xgboost_rossmann_final.pkl, xgboost_runner.py)

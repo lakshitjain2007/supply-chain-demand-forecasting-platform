@@ -5,12 +5,7 @@ import { fileURLToPath } from "url";
 
 import {
   generatePurchaseOrderPDF,
-  savePurchaseOrderPDF
 } from "../services/purchaseOrderPdfService.js";
-
-import {
-  sendManagerEmail
-} from "../services/emailService.js";
 
 
 const router = express.Router();
@@ -40,15 +35,6 @@ const PO_JSON_PATH =
     "model_outputs",
     "purchase_orders",
     "weekly_po.json"
-  );
-
-
-const PO_PDF_PATH =
-  path.join(
-    PROJECT_ROOT,
-    "model_outputs",
-    "purchase_orders",
-    "purchase_orders_report.pdf"
   );
 
 
@@ -309,109 +295,5 @@ router.get(
 
   }
 );
-
-
-/* ============================================================
-   POST /api/purchase-orders/email-manager
-
-   SEND ONE SUMMARY + PO PDF
-============================================================ */
-
-router.post(
-  "/email-manager",
-  async (req, res) => {
-
-    try {
-
-      console.log("");
-
-      console.log(
-        "=========================================="
-      );
-
-      console.log(
-        " SENDING MANAGER SUMMARY"
-      );
-
-      console.log(
-        "=========================================="
-      );
-
-
-      /* --------------------------------------------------------
-         GENERATE FRESH PO PDF
-      -------------------------------------------------------- */
-
-      console.log(
-        "Generating PO PDF attachment..."
-      );
-
-
-      await savePurchaseOrderPDF(
-        PO_PDF_PATH
-      );
-
-
-      console.log(
-        "✓ PO PDF ready"
-      );
-
-
-      /* --------------------------------------------------------
-         SEND ONE MANAGER SUMMARY
-      -------------------------------------------------------- */
-
-      const result =
-        await sendManagerEmail({
-
-          pdfPath:
-            PO_PDF_PATH
-
-        });
-
-
-      console.log(
-        "✓ Manager email sent successfully."
-      );
-
-
-      return res.status(200).json({
-
-        success: true,
-
-        message:
-          "Weekly summary and PO report emailed successfully.",
-
-        recipient:
-          result.recipient
-
-      });
-
-
-    } catch (error) {
-
-      console.error(
-        "Manager email error:",
-        error
-      );
-
-
-      return res.status(500).json({
-
-        success: false,
-
-        message:
-          "Failed to email manager.",
-
-        error:
-          error.message
-
-      });
-
-    }
-
-  }
-);
-
 
 export default router;

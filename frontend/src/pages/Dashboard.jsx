@@ -1,7 +1,8 @@
+import { API_BASE_URL } from "../services/api";
 import React, { useEffect, useState } from "react";
-import { ArrowUpRight, RefreshCw, CalendarDays, Upload, RotateCcw } from "lucide-react";
+import { ArrowUpRight, RefreshCw, CalendarDays, Upload, RotateCcw, Store, TrendingUp, ChartColumn, CalendarRange } from "lucide-react";
 
-const api = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 const number = value => Math.round(value).toLocaleString("en-US");
 const day = (date, options) => new Date(date).toLocaleDateString("en-US",
   { timeZone: "UTC", ...options });
@@ -40,7 +41,7 @@ export default function Dashboard({ navigate }) {
     select(null);
     async function load() {
       try {
-        const response = await fetch(api + "/forecast", { signal });
+        const response = await fetch(API_BASE_URL + "/forecast", { signal });
         const result = await response.json();
         if (!response.ok || !result.success) {
           if (result.error?.includes("Forecast file not found")) {
@@ -50,7 +51,7 @@ export default function Dashboard({ navigate }) {
           throw new Error("Forecast unavailable");
         }
         setData(aggregate(result.data?.xgboost?.forecast || []));
-        fetch(api + "/ai-assistant/chart-insights", { signal })
+        fetch(API_BASE_URL + "/ai-assistant/chart-insights", { signal })
           .then(res => res.ok ? res.json() : null)
           .then(body => {
             const summary = body?.insights?.xgboost;
@@ -90,7 +91,13 @@ export default function Dashboard({ navigate }) {
   return (
     <section className="nx-home">
       <div className="nx-heading">
-        <h1>Demand overview</h1>
+        <div>
+          <h1>Demand overview</h1>
+          <p>{total > 0 && peak.total > total / daily.length
+            ? day(peak.date,{weekday:"long"}) + " is the busiest day, " +
+              ((peak.total * daily.length / total - 1) * 100).toFixed(1) + "% above the daily average."
+            : "Expected sales across all stores."}</p>
+        </div>
         <div className="nx-period"><CalendarDays size={16}/>
           {dateLabel(daily[0].date)} – {dateLabel(last)}, {day(last, {year:"numeric"})}
           <button aria-label="Refresh forecast" title="Refresh forecast" onClick={refresh} disabled={loading}>
@@ -99,10 +106,10 @@ export default function Dashboard({ navigate }) {
         </div>
       </div>
       <div className="nx-stats">
-        <div><span>Forecast demand</span><strong>{number(total)}</strong><small>XGBoost · {daily.length} days</small></div>
-        <div><span>Daily average</span><strong>{number(total / daily.length)}</strong><small>All stores combined</small></div>
-        <div><span>Peak demand</span><strong>{number(peak.total)}</strong><small>{day(peak.date,{weekday:"long",month:"short",day:"numeric"})}</small></div>
-        <div><span>Active stores</span><strong>{ranking.length}</strong><button onClick={() => navigate("clustering")}>View clusters <ArrowUpRight size={14}/></button></div>
+        <div><span><TrendingUp size={18}/> Forecast sales</span><strong>{number(total)}</strong><small>XGBoost · {daily.length} days</small></div>
+        <div><span><CalendarRange size={18}/> Daily average</span><strong>{number(total / daily.length)}</strong><small>All stores combined</small></div>
+        <div><span><ChartColumn size={18}/> Peak demand</span><strong>{number(peak.total)}</strong><small>{day(peak.date,{weekday:"long",month:"short",day:"numeric"})}</small></div>
+        <div><span><Store size={18}/> Stores covered</span><strong>{ranking.length}</strong><button onClick={() => navigate("clustering")}>View clusters <ArrowUpRight size={14}/></button></div>
       </div>
       <div className="nx-pair">
         <article className="nx-block">
@@ -112,16 +119,16 @@ export default function Dashboard({ navigate }) {
           </div>
           <div className="nx-bars" role="group" aria-label="Forecast by day">
             {daily.map(d => (
-              <button key={d.date} onClick={() => select(d.date)}
+              <button key={d.date} onFocus={() => select(d.date)} onClick={() => select(d.date)}
                 aria-pressed={d === focus} aria-label={dateLabel(d.date) + ", " + number(d.total)}>
-                <span><i style={{height: Math.max(0, d.total) / Math.max(1, peak.total) * 100 + "%"}}/></span>
+                <span><i style={{height: Math.max(0, d.total) / Math.max(1, peak.total) * 100 + "%"}}><b>{compact.format(d.total)}</b></i></span>
                 {day(d.date,{weekday:"short"})}<small>{dateLabel(d.date)}</small>
               </button>
             ))}
           </div>
         </article>
         <article className="nx-block nx-leaders">
-          <h2>Top stores</h2><p>By total forecast demand</p>
+          <h2>Top stores</h2><p>Ranked by forecast sales</p>
           <ol>{ranking.slice(0,5).map(([store, value]) => (
             <li key={store}>
               <div className="nx-row"><span>Store {store}</span><strong>{number(value)}</strong></div>
@@ -130,7 +137,7 @@ export default function Dashboard({ navigate }) {
           ))}</ol>
         </article>
       </div>
-      {insight && <article className="nx-note"><h2>Forecast insight</h2><p>{insight}</p></article>}
+      {insight && <article className="nx-note"><h2>What to watch</h2><p>{insight}</p></article>}
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../services/api";
 import React, {
   useEffect,
   useMemo,
@@ -6,10 +7,10 @@ import React, {
 
 
 const API_URL =
-  `${import.meta.env.VITE_API_URL}/forecast`;
+  `${API_BASE_URL}/forecast`;
 
 const INSIGHTS_API_URL =
-  `${import.meta.env.VITE_API_URL}/ai-assistant/chart-insights`;
+  `${API_BASE_URL}/ai-assistant/chart-insights`;
 
 
 const MODEL_INFO = {
@@ -17,19 +18,19 @@ const MODEL_INFO = {
   xgboost: {
     name: "XGBoost",
     description:
-      "Gradient boosting demand forecast",
+      "Uses store and calendar features",
   },
 
   lstm: {
     name: "LSTM",
     description:
-      "Deep learning time-series forecast",
+      "Learns patterns in sales sequences",
   },
 
   prophet: {
     name: "Prophet",
     description:
-      "Time-series forecasting model",
+      "Tracks trends and seasonality",
   },
 
 };
@@ -841,7 +842,7 @@ export default function DemandForecasting() {
           >
 
             <h1>
-              Demand Forecasting
+              Demand forecasting
             </h1>
 
             <p>
@@ -895,15 +896,15 @@ export default function DemandForecasting() {
                 demand-forecast-eyebrow
               "
             >
-              Demand Intelligence
+              Demand planning
             </div>
 
             <h1>
-              Demand Forecasting
+              Demand forecasting
             </h1>
 
             <p>
-              Predict store-level demand
+              Select a model to explore sales by store
               for the next 7 days.
             </p>
 
@@ -1110,7 +1111,7 @@ export default function DemandForecasting() {
             <div>
 
               <h2>
-                Daily Total Demand
+                Daily demand
               </h2>
 
               <p>
@@ -1926,9 +1927,7 @@ function DemandChart({
             <defs>
 
               <linearGradient
-                id="
-                  demand-line-fill
-                "
+                id="demand-line-fill"
                 x1="0"
                 x2="0"
                 y1="0"
@@ -1939,9 +1938,7 @@ function DemandChart({
                   offset="0%"
                   stopColor="
                     rgba(
-                      125,
-                      182,
-                      255,
+                      56, 96, 224,
                       0.45
                     )
                   "
@@ -1951,9 +1948,7 @@ function DemandChart({
                   offset="100%"
                   stopColor="
                     rgba(
-                      125,
-                      182,
-                      255,
+                      56, 96, 224,
                       0.02
                     )
                   "
@@ -2029,7 +2024,7 @@ function DemandChart({
                 linePath
               }
               fill="none"
-              stroke="#7db6ff"
+              stroke="#3458d8"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -2055,8 +2050,8 @@ function DemandChart({
                       point.y
                     }
                     r="4.5"
-                    fill="#dfeaf7"
-                    stroke="#7db6ff"
+                    fill="#fff"
+                    stroke="#3458d8"
                     strokeWidth="2"
                   />
 

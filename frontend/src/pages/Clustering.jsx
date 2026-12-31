@@ -14,10 +14,10 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-import { getClusters } from "../services/api";
+import { getClusters, API_BASE_URL } from "../services/api";
 
 const INSIGHTS_API_URL =
-  `${import.meta.env.VITE_API_URL}/ai-assistant/chart-insights`;
+  `${API_BASE_URL}/ai-assistant/chart-insights`;
 
 
 /*
@@ -1120,7 +1120,7 @@ function StoreAssignments({
           </h2>
 
           <p>
-            Store-to-cluster mapping returned by the model
+            Search by store number to find its group.
           </p>
 
         </div>
@@ -2131,13 +2131,12 @@ export default function Clustering() {
 
 
           <h1>
-            Store Clustering
+            Store clustering
           </h1>
 
 
           <p>
-            Analyze stores grouped by similar sales
-            behaviour and operational characteristics.
+            Find stores with similar sales patterns and see which group each store belongs to.
           </p>
 
         </div>

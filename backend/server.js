@@ -12,7 +12,6 @@ import uploadRoute from "./route/uploadRoute.js";
 import purchaseOrderRoute from "./route/purchaseOrderRoute.js";
 import aiAssistantRoute from "./route/aiAssistantRoute.js";
 import chartInsightRoute from "./route/chartInsightRoute.js";
-import emailSettingsRoute from "./route/emailSettingsRoute.js";
 // dotenv.config();
 
 const app = express();
@@ -50,11 +49,6 @@ app.use(
 app.use(
   "/api/ai-assistant/chart-insights",
   chartInsightRoute
-);
-
-app.use(
-  "/api/email-settings",
-  emailSettingsRoute
 );
 
 /* ============================================================

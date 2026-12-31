@@ -1,5 +1,5 @@
+import { API_BASE_URL } from "../services/api";
 import React, {
-  useRef,
   useState
 } from "react";
 
@@ -9,26 +9,15 @@ import {
   CheckCircle,
   AlertCircle,
   Loader2,
-  Database,
-  Zap
+  Database
 } from "lucide-react";
 
 
 const API_BASE =
-  import.meta.env.VITE_API_URL.replace(/\/api$/, "");
+  API_BASE_URL.replace(/\/api$/, "");
 
 
-function DataInput() {
-
-  const salesInput =
-    useRef(null);
-
-  const holidayInput =
-    useRef(null);
-
-  const inventoryInput =
-    useRef(null);
-
+function DataInput({ navigate }) {
 
   const [salesFile, setSalesFile] =
     useState(null);
@@ -236,325 +225,54 @@ function DataInput() {
   };
 
 
-  /* ==========================================================
-     FILE CARD
-  ========================================================== */
-
-  const FileCard = ({
-    title,
-    file,
-    inputRef,
-    onChange
-  }) => (
-
-    <div
-      className="upload-file-card"
-      onClick={() =>
-        inputRef.current?.click()
-      }
-    >
-
-      <input
-        ref={inputRef}
-        type="file"
-        accept=".csv,text/csv"
-        hidden
-        onChange={onChange}
-      />
-
-
-      <div className="upload-file-icon">
-
-        {file ? (
-
-          <CheckCircle size={25} />
-
-        ) : (
-
-          <Upload size={25} />
-
-        )}
-
-      </div>
-
-
-      <div className="upload-file-content">
-
-        <h3>
-          {title}
-        </h3>
-
-
-        {file ? (
-
-          <p>
-
-            <FileText size={14} />
-
-            {file.name}
-
-          </p>
-
-        ) : (
-
-          <p>
-            Click to select CSV file
-          </p>
-
-        )}
-
-      </div>
-
-    </div>
-
-  );
-
-
-  /* ==========================================================
-     PAGE
-  ========================================================== */
+  const fields = [
+    ["Sales history", salesFile, handleSalesChange],
+    ["Holidays", holidayFile, handleHolidayChange],
+    ["Current inventory", inventoryFile, handleInventoryChange],
+  ];
+  const ready = fields.filter(([,file]) => file).length;
 
   return (
-
-    <div className="data-input-page">
-
-
-      <div className="page-title">
-
-        <h1>
-          Data Input
-        </h1>
-
-        <p>
-          Upload the latest supply-chain data
-          to regenerate forecasts and store
-          intelligence.
-        </p>
-
-      </div>
-
-
-      {/* ======================================================
-          UPLOAD CARD
-      ====================================================== */}
-
+    <section className="data-input-page">
+      <header className="page-title">
+        <h1>New forecast</h1>
+        <p>Use your latest sales and stock data to plan the next seven days.</p>
+      </header>
       <div className="upload-main-card">
-
-
         <div className="upload-card-header">
-
           <div>
-
-            <span className="section-eyebrow">
-              DATA PIPELINE
-            </span>
-
-            <h2>
-              Upload forecasting data
-            </h2>
-
-            <p>
-              Provide the sales history,
-              holiday data and current
-              inventory status required by
-              the forecasting and procurement
-              system.
-            </p>
-
+            <h2>Choose three CSV files</h2>
+            <p>Select a file again to replace it before running the forecast.</p>
           </div>
-
-
-          <div className="upload-header-icon">
-
-            <Database size={24} />
-
-          </div>
-
+          <strong aria-live="polite">{ready} of 3 selected</strong>
         </div>
-
-
-        {/* ====================================================
-            FILES
-        ==================================================== */}
-
         <div className="upload-files">
-
-
-          {/* ==================================================
-              SALES
-          ================================================== */}
-
-          <FileCard
-            title="Sales History"
-            file={salesFile}
-            inputRef={salesInput}
-            onChange={handleSalesChange}
-          />
-
-
-          {/* ==================================================
-              HOLIDAY
-          ================================================== */}
-
-          <FileCard
-            title="Holiday Data"
-            file={holidayFile}
-            inputRef={holidayInput}
-            onChange={handleHolidayChange}
-          />
-
-
-          {/* ==================================================
-              INVENTORY
-          ================================================== */}
-
-          <FileCard
-            title="Current Inventory Status"
-            file={inventoryFile}
-            inputRef={inventoryInput}
-            onChange={handleInventoryChange}
-          />
-
-
+          {fields.map(([title, file, onChange]) => (
+            <label key={title} className={"upload-file-card" + (file ? " chosen" : "")}>
+              <input type="file" accept=".csv,text/csv" disabled={loading}
+                aria-label={title} onChange={e => { setMessage(""); onChange(e); }} />
+              {file ? <CheckCircle /> : <FileText />}
+              <strong>{title}</strong>
+              <span>{file?.name || "Choose CSV"}</span>
+            </label>
+          ))}
         </div>
-
-
-        {/* ====================================================
-            GENERATE
-        ==================================================== */}
-
-        <button
-          className="generate-button"
-          onClick={handleUpload}
-          disabled={loading}
-        >
-
-          {loading ? (
-
-            <>
-
-              <Loader2
-                size={18}
-                className="spin"
-              />
-
-              Generating...
-
-            </>
-
-          ) : (
-
-            <>
-
-              <Zap size={18} />
-
-              Upload & Generate
-
-            </>
-
-          )}
-
-        </button>
-
-
-        {/* ====================================================
-            PROGRESS
-        ==================================================== */}
-
-        {loading && (
-
-          <div className="pipeline-status">
-
-            <Loader2
-              size={18}
-              className="spin"
-            />
-
-            <span>
-              {stage}
-            </span>
-
-          </div>
-
-        )}
-
-
-        {/* ====================================================
-            SUCCESS
-        ==================================================== */}
-
-        {message && (
-
-          <div className="upload-success">
-
-            <CheckCircle size={19} />
-
-            <span>
-              {message}
-            </span>
-
-          </div>
-
-        )}
-
-
-        {/* ====================================================
-            ERROR
-        ==================================================== */}
-
-        {error && (
-
-          <div className="upload-error">
-
-            <AlertCircle size={19} />
-
-            <span>
-              {error}
-            </span>
-
-          </div>
-
-        )}
-
+        <div className="po-toolbar">
+          <button className="generate-button" onClick={handleUpload} disabled={loading || ready !== 3}>
+            {loading ? <Loader2 className="spin" size={17} /> : <Upload size={17} />}
+            {loading ? stage : "Upload and forecast"}
+          </button>
+          {message && <button className="download-po-button" onClick={() => navigate("dashboard")}>View dashboard</button>}
+        </div>
+        {message && <p className="upload-success" role="status">{message}</p>}
+        {error && <p className="upload-error" role="alert"><AlertCircle size={18} /> {error}</p>}
       </div>
-
-
-      {/* ======================================================
-          PIPELINE INFORMATION
-      ====================================================== */}
-
       <div className="pipeline-info-card">
-
-        <div className="pipeline-info-title">
-
-          <Zap size={19} />
-
-          <strong>
-            Automatic processing
-          </strong>
-
-        </div>
-
-
-        <p>
-
-          After upload, the system automatically
-          runs XGBoost, LSTM, Prophet and
-          hierarchical clustering. The dashboard,
-          demand forecasting and clustering views
-          are then refreshed with the new results.
-
-        </p>
-
+        <h2><Database size={18} /> What happens after upload?</h2>
+        <p>The new results replace the previous forecast. Compare XGBoost, LSTM and Prophet predictions, explore stores with similar sales and review suggested purchase orders.</p>
       </div>
-
-    </div>
-
+    </section>
   );
-
 }
 
-
 export default DataInput;
-
-
