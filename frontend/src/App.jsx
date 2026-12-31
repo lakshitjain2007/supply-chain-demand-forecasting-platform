@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-
+import React, { useEffect, useRef, useState } from "react";
+import { Menu, Upload } from "lucide-react";
+import Sidebar, { links } from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
 import AIInsights from "./pages/AIInsights";
 import Clustering from "./pages/Clustering";
@@ -8,387 +9,55 @@ import DataInput from "./pages/DataInput";
 import PORecommendations from "./pages/PORecommendations";
 import EmailSettings from "./pages/EmailSettings";
 
-import Sidebar from "./components/Sidebar";
-
-import {
-  Bell,
-  ChevronDown,
-  Menu,
-  Search,
-} from "lucide-react";
-
-
-/* ============================================================
-   PAGE LABELS
-============================================================ */
-
-const pageLabels = {
-  dashboard: "Dashboard",
-
-  forecasting: "Demand Forecasting",
-
-  clustering: "Store Clustering",
-
-  "ai-insights": "AI Forecast Assistant",
-
-  orders: "PO Recommendations",
-
-  notifications: "Notifications",
-
-  "email-settings": "Email Settings",
-
-  upload: "Data Input",
+const pages = {
+  dashboard: Dashboard, forecasting: DemandForecasting, clustering: Clustering,
+  "ai-insights": AIInsights, orders: PORecommendations, upload: DataInput,
+  "email-settings": EmailSettings,
 };
 
+export default function App() {
+  const [active, setActive] = useState("dashboard");
+  const [open, setOpen] = useState(false);
+  const toggle = useRef(null);
+  const Page = pages[active];
+  const label = links.find(item => item.id === active)?.label || "New analysis";
 
-/* ============================================================
-   MAIN APP
-============================================================ */
+  function closeMenu() {
+    setOpen(false);
+    toggle.current?.focus();
+  }
 
-function App() {
+  useEffect(() => {
+    if (!open) return;
+    const escape = event => { if (event.key === "Escape") closeMenu(); };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [open]);
 
-  const [activePage, setActivePage] =
-    useState("dashboard");
-
-  const [sidebarOpen, setSidebarOpen] =
-    useState(false);
-
-
-  /* ==========================================================
-     CURRENT PAGE
-  ========================================================== */
-
-  const currentPage =
-    pageLabels[activePage] || "Dashboard";
-
-
-  /* ==========================================================
-     RENDER
-  ========================================================== */
+  function navigate(id) {
+    setActive(id);
+    setOpen(false);
+    window.scrollTo(0, 0);
+  }
 
   return (
-    <div className="app">
-
-
-      {/* ======================================================
-          SIDEBAR
-      ====================================================== */}
-
-      <Sidebar
-        activePage={activePage}
-        setActivePage={setActivePage}
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-      />
-
-
-      {/* ======================================================
-          MAIN AREA
-      ====================================================== */}
-
-      <div className="main">
-
-
-        {/* ====================================================
-            HEADER
-        ==================================================== */}
-
-        <header className="header">
-
-
-          {/* ==================================================
-              MOBILE MENU
-          ================================================== */}
-
-          <button
-            className="mobile-menu"
-
-            onClick={() =>
-              setSidebarOpen(!sidebarOpen)
-            }
-
-            type="button"
-
-            aria-label="Open menu"
-          >
-
-            <Menu size={19} />
-
-          </button>
-
-
-          {/* ==================================================
-              BREADCRUMB
-          ================================================== */}
-
-          <div className="breadcrumb">
-
-            <span>
-              Workspace
-            </span>
-
-            <ChevronDown size={13} />
-
-            <strong>
-              {currentPage}
-            </strong>
-
-          </div>
-
-
-          {/* ==================================================
-              HEADER ACTIONS
-          ================================================== */}
-
-          <div className="header-actions">
-
-
-            {/* =================================================
-                SEARCH
-            ================================================= */}
-
-            <button
-              className="header-icon"
-
-              type="button"
-
-              aria-label="Search"
-            >
-
-              <Search size={17} />
-
-            </button>
-
-
-            {/* =================================================
-                NOTIFICATIONS
-            ================================================= */}
-
-            <button
-              className="header-icon notification-button"
-
-              type="button"
-
-              aria-label="Notifications"
-            >
-
-              <Bell size={17} />
-
-              <span></span>
-
-            </button>
-
-
-            {/* =================================================
-                USER
-            ================================================= */}
-
-            <div className="user-avatar">
-              S
-            </div>
-
-
-          </div>
-
+    <div className="nexus">
+      {open && <button className="nx-shade" aria-label="Close navigation" onClick={closeMenu} />}
+      <Sidebar {...{ active, open, navigate, closeMenu }} />
+      <div className="nx-body">
+        <header className="nx-top">
+          <button ref={toggle} className="nx-menu" onClick={() => setOpen(true)}
+            aria-expanded={open} aria-controls="nav" aria-label="Open navigation"><Menu /></button>
+          <span className="nx-crumb">Workspace</span>
+          <strong>{label}</strong>
+          {active !== "upload" && <button className="nx-cta" onClick={() => navigate("upload")}>
+            <Upload size={16} /> New analysis
+          </button>}
         </header>
-
-
-        {/* ====================================================
-            PAGE CONTENT
-        ==================================================== */}
-
-        <main className="page-content">
-
-
-          {/* ==================================================
-              DASHBOARD
-          ================================================== */}
-
-          {activePage === "dashboard" && (
-            <Dashboard />
-          )}
-
-
-          {/* ==================================================
-              DEMAND FORECASTING
-          ================================================== */}
-
-          {activePage === "forecasting" && (
-            <DemandForecasting />
-          )}
-
-
-          {/* ==================================================
-              STORE CLUSTERING
-          ================================================== */}
-
-          {activePage === "clustering" && (
-            <Clustering />
-          )}
-
-
-          {/* ==================================================
-              AI FORECAST ASSISTANT
-          ================================================== */}
-
-          {activePage === "ai-insights" && (
-            <AIInsights />
-          )}
-
-
-          {/* ==================================================
-              DATA INPUT
-          ================================================== */}
-
-          {activePage === "upload" && (
-            <DataInput />
-          )}
-
-
-          {/* ==================================================
-              PURCHASE ORDER RECOMMENDATIONS
-          ================================================== */}
-
-          {activePage === "orders" && (
-            <PORecommendations />
-          )}
-
-          {activePage === "email-settings" && (
-            <EmailSettings />
-          )}
-
-
-          {/* ==================================================
-              OTHER PAGES
-          ================================================== */}
-
-          {activePage !== "dashboard" &&
-           activePage !== "forecasting" &&
-           activePage !== "clustering" &&
-           activePage !== "ai-insights" &&
-           activePage !== "upload" &&
-           activePage !== "orders" && 
-           activePage != "email-settings" && (
-
-            <PagePlaceholder
-              activePage={activePage}
-            />
-
-          )}
-
-        </main>
-
-      </div>
-
-    </div>
-  );
-}
-
-
-/* ============================================================
-   PAGE PLACEHOLDER
-============================================================ */
-
-function PagePlaceholder({
-  activePage,
-}) {
-
-
-  /* ==========================================================
-     PAGE TITLES
-  ========================================================== */
-
-  const titles = {
-
-    orders:
-      "PO Recommendations",
-
-    notifications:
-      "Notifications",
-
-  };
-
-
-  /* ==========================================================
-     PAGE DESCRIPTIONS
-  ========================================================== */
-
-  const descriptions = {
-
-    orders:
-      "Generate purchase order recommendations.",
-
-    notifications:
-      "View system and forecasting notifications.",
-
-  };
-
-
-  /* ==========================================================
-     RETURN
-  ========================================================== */
-
-  return (
-
-    <div className="page-placeholder">
-
-
-      {/* ====================================================
-          PAGE TITLE
-      ==================================================== */}
-
-      <div className="page-title">
-
-        <h1>
-          {titles[activePage] ||
-            "Supply Chain Intelligence"}
-        </h1>
-
-        <p>
-          {descriptions[activePage] ||
-            "Supply chain intelligence and demand forecasting."}
-        </p>
-
-      </div>
-
-
-      {/* ====================================================
-          PLACEHOLDER CARD
-      ==================================================== */}
-
-      <div className="placeholder-card">
-
-
-        <div className="placeholder-icon">
-
-          <span>
-            AI
-          </span>
-
+        <div className="nx-content">
+          <Page navigate={navigate} />
         </div>
-
-
-        <h2>
-          Module ready
-        </h2>
-
-
-        <p>
-          This section will be connected to the
-          actual forecasting, clustering,
-          inventory, and procurement outputs.
-        </p>
-
-
       </div>
-
     </div>
   );
 }
-
-
-/* ============================================================
-   EXPORT
-============================================================ */
-
-export default App;

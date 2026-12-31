@@ -302,8 +302,7 @@ export default function Profile() {
         </h1>
 
         <p>
-          Manage your account and email
-          notification settings.
+          Manage your account and email settings.
         </p>
 
       </div>

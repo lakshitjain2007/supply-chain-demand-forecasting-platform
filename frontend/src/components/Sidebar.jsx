@@ -1,300 +1,33 @@
 import React from "react";
+import { LayoutGrid, ChartSpline, Network, ShoppingCart, MessagesSquare, Mail, X } from "lucide-react";
 
-import {
-  LayoutDashboard,
-  TrendingUp,
-  Network,
-  ShoppingCart,
-  Bell,
-  Upload,
-  Zap,
-  MessageSquareText,
-  Mail,
-} from "lucide-react";
-
-
-const navigation = [
-  {
-    section: "OVERVIEW",
-
-    items: [
-      {
-        id: "dashboard",
-        label: "Dashboard",
-        icon: LayoutDashboard,
-      },
-    ],
-  },
-
-
-  {
-    section: "ANALYTICS",
-
-    items: [
-      {
-        id: "forecasting",
-        label: "Demand Forecasting",
-        icon: TrendingUp,
-      },
-
-      {
-        id: "clustering",
-        label: "Store Clustering",
-        icon: Network,
-      },
-    ],
-  },
-
-
-  {
-    section: "AI INSIGHTS",
-
-    items: [
-      {
-        id: "ai-insights",
-        label: "AI Forecast Assistant",
-        icon: MessageSquareText,
-      },
-    ],
-  },
-
-
-  {
-    section: "OPERATIONS",
-
-    items: [
-      {
-        id: "orders",
-        label: "PO Recommendations",
-        icon: ShoppingCart,
-      },
-    ],
-  },
-
-
-  {
-    section: "INSIGHTS",
-
-    items: [
-      {
-        id: "notifications",
-        label: "Notifications",
-        icon: Bell,
-      },
-    ],
-  },
-
-
-  /* ==========================================================
-     DATA
-  ========================================================== */
-
-  {
-    section: "DATA",
-
-    items: [
-      {
-        id: "upload",
-        label: "Data Input",
-        icon: Upload,
-      },
-    ],
-  },
-
-
-  /* ==========================================================
-     COMMUNICATION
-  ========================================================== */
-
-  {
-    section: "COMMUNICATION",
-
-    items: [
-      {
-        id: "email-settings",
-        label: "Email Settings",
-        icon: Mail,
-      },
-    ],
-  },
+export const links = [
+  { id: "dashboard", label: "Dashboard", icon: LayoutGrid },
+  { id: "forecasting", label: "Demand forecasting", icon: ChartSpline },
+  { id: "clustering", label: "Store clustering", icon: Network },
+  { id: "orders", label: "PO recommendations", icon: ShoppingCart },
+  { id: "ai-insights", label: "AI forecast assistant", icon: MessagesSquare },
+  { id: "email-settings", label: "Email settings", icon: Mail },
 ];
 
-
-export default function Sidebar({
-  activePage,
-  setActivePage,
-  sidebarOpen,
-  setSidebarOpen,
-}) {
-
+export default function Sidebar({ active, open, navigate, closeMenu }) {
   return (
-
-    <aside
-      className={`sidebar ${
-        sidebarOpen ? "open" : ""
-      }`}
-    >
-
-
-      {/* =====================================================
-          BRAND
-      ===================================================== */}
-
-      <div className="brand">
-
-        <div className="brand-logo">
-          <Zap size={19} />
-        </div>
-
-        <div className="brand-text">
-
-          <strong>
-            NEXUS AI
-          </strong>
-
-          <span>
-            Supply Intelligence
-          </span>
-
-        </div>
-
+    <aside className={open ? "nx-rail is-open" : "nx-rail"} id="nav">
+      <div className="nx-brand">
+        <button onClick={() => navigate("dashboard")} aria-label="Nexus AI home">
+          <span className="nx-mark" aria-hidden="true"><i/><i/><i/></span>
+          Nexus <small>AI</small>
+        </button>
+        <button className="nx-close" onClick={closeMenu} aria-label="Close menu"><X /></button>
       </div>
-
-
-      {/* =====================================================
-          FORECAST ENGINE STATUS
-      ===================================================== */}
-
-      <div className="engine-status">
-
-        <span className="status-dot"></span>
-
-        <div className="engine-info">
-
-          <strong>
-            Forecast Engine
-          </strong>
-
-          <span>
-            XGBoost · LSTM · Prophet
-          </span>
-
-        </div>
-
-        <span className="engine-online">
-          ON
-        </span>
-
-      </div>
-
-
-      {/* =====================================================
-          NAVIGATION
-      ===================================================== */}
-
-      <nav className="navigation">
-
-        {navigation.map((group) => (
-
-          <div
-            className="navigation-group"
-            key={group.section}
-          >
-
-            <div className="navigation-title">
-              {group.section}
-            </div>
-
-
-            {group.items.map((item) => {
-
-              const Icon = item.icon;
-
-              return (
-
-                <button
-                  key={item.id}
-
-                  type="button"
-
-                  className={
-                    activePage === item.id
-                      ? "navigation-item active"
-                      : "navigation-item"
-                  }
-
-                  onClick={() => {
-
-                    setActivePage(
-                      item.id
-                    );
-
-                    setSidebarOpen(
-                      false
-                    );
-
-                  }}
-                >
-
-                  <Icon size={17} />
-
-                  <span>
-                    {item.label}
-                  </span>
-
-
-                  {item.id === "notifications" && (
-
-                    <span className="notification-count">
-                      2
-                    </span>
-
-                  )}
-
-                </button>
-
-              );
-
-            })}
-
-          </div>
-
+      <nav aria-label="Workspace">
+        {links.map(({ id, label, icon: Icon }) => (
+          <button key={id} aria-current={active === id ? "page" : undefined}
+            onClick={() => navigate(id)}>
+            <Icon size={19} strokeWidth={1.8} /> {label}
+          </button>
         ))}
-
       </nav>
-
-
-      {/* =====================================================
-          NEW ANALYSIS
-      ===================================================== */}
-
-      <button
-
-        type="button"
-
-        className="new-analysis-button"
-
-        onClick={() => {
-
-          setActivePage(
-            "upload"
-          );
-
-          setSidebarOpen(
-            false
-          );
-
-        }}
-      >
-
-        <Upload size={16} />
-
-        New Analysis
-
-      </button>
-
-
     </aside>
-
   );
 }

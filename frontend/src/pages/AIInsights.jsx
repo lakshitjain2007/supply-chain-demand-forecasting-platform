@@ -344,15 +344,6 @@ function AIInsights() {
 
         </div>
 
-
-        <div className="ai-status">
-
-          <span className="ai-status-dot"></span>
-
-          AI Engine Online
-
-        </div>
-
       </div>
 
 
@@ -389,27 +380,18 @@ function AIInsights() {
 
                 <strong>
 
-                  Forecast Intelligence
+                  Forecast assistant
 
                 </strong>
 
 
                 <span>
 
-                  Gemini AI Assistant
+                  Gemini
 
                 </span>
 
               </div>
-
-            </div>
-
-
-            <div className="ai-online-badge">
-
-              <span></span>
-
-              Online
 
             </div>
 
@@ -701,24 +683,6 @@ function AIInsights() {
                 <strong>
 
                   7 Days
-
-                </strong>
-
-              </div>
-
-
-              <div className="ai-context-row">
-
-                <span>
-
-                  Forecast status
-
-                </span>
-
-
-                <strong className="context-success">
-
-                  Ready
 
                 </strong>
 
