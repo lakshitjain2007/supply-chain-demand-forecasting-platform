@@ -728,7 +728,7 @@ def scale_refined_features(
     X_refined_scaled = pd.DataFrame(
         scaled_array,
         columns=CLUSTER_FEATURES,
-        index=refined_features.index
+        index=refined_features["Store"]
     )
 
     # --------------------------------------------------------
@@ -990,7 +990,7 @@ print("HIERARCHICAL CLUSTERING")
 print("=" * 70)
 
 X_refined_scaled = prepare_clustering_data(SALES_HISTORY_PATH)
-store_ids = prepare_clustering_data(SALES_HISTORY_PATH).index
+store_ids = X_refined_scaled.index
 
 labels = model.fit_predict(
     X_refined_scaled
