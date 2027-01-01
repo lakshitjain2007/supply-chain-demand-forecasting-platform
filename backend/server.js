@@ -32,8 +32,8 @@ console.log(
 app.use(
   cors({
     origin: [
-    "http://localhost:5173",
-    "https://scdfp-frontend.vercel.app"
+      "http://localhost:5173",
+      process.env.FRONTEND_URL || "https://nexus-forecast-lakshit.vercel.app"
     ],
     credentials: true
   })
