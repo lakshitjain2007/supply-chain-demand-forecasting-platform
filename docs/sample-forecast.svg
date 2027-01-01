@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="400" viewBox="0 0 1120 400" role="img" aria-labelledby="title desc">
+  <title id="title">Nexus sample forecast for 24 February to 2 March 2025</title>
+  <desc id="desc">Across eight synthetic stores, XGBoost forecast 104,687 sales. Friday has the highest demand. Store 6 has the largest suggested order at 7,030.</desc>
+  <rect x="1" y="1" width="1118" height="398" rx="22" fill="#f5f8ff" stroke="#dce5fa"/>
+  <g font-family="Inter,Segoe UI,Arial,sans-serif" fill="#13274d">
+    <g transform="translate(36 24) skewX(-15)" stroke-width="9" stroke-linecap="round">
+      <path d="M8 11v14 M22 4v29" stroke="#335ad3"/>
+      <path d="M36 13v11" stroke="#129586"/>
+    </g>
+    <text x="88" y="52" font-size="29" font-weight="700">Nexus</text>
+    <text x="191" y="50" font-size="18" fill="#465d80">Sample run  /  8 stores</text>
+    <text x="1080" y="50" text-anchor="end" font-size="18" fill="#465d80">24 Feb – 2 Mar 2025</text>
+    <path d="M38 79H1082 M666 107V366" fill="none" stroke="#d5def1"/>
+    <text x="39" y="123" font-size="19" font-weight="600">Daily sales forecast</text>
+    <text x="39" y="173" font-size="42" font-weight="700">104,687</text>
+    <text x="222" y="171" font-size="17" fill="#465d80">week total · XGBoost</text>
+    <path d="M39 329H628" stroke="#bccbe5"/>
+    <g text-anchor="middle" font-size="17" transform="translate(80 0)">
+      <rect x="-28" y="255" width="56" height="74" rx="7" fill="#94b3f7"/>
+      <text y="245" font-weight="600">11.8k</text>
+      <text y="357" fill="#465d80">Mon</text>
+    </g>
+    <g text-anchor="middle" font-size="17" transform="translate(164 0)">
+      <rect x="-28" y="246" width="56" height="83" rx="7" fill="#94b3f7"/>
+      <text y="236" font-weight="600">13.3k</text>
+      <text y="357" fill="#465d80">Tue</text>
+    </g>
+    <g text-anchor="middle" font-size="17" transform="translate(248 0)">
+      <rect x="-28" y="228" width="56" height="101" rx="7" fill="#94b3f7"/>
+      <text y="218" font-weight="600">16.2k</text>
+      <text y="357" fill="#465d80">Wed</text>
+    </g>
+    <g text-anchor="middle" font-size="17" transform="translate(332 0)">
+      <rect x="-28" y="228" width="56" height="101" rx="7" fill="#94b3f7"/>
+      <text y="218" font-weight="600">16.1k</text>
+      <text y="357" fill="#465d80">Thu</text>
+    </g>
+    <g text-anchor="middle" font-size="17" transform="translate(416 0)">
+      <rect x="-28" y="221" width="56" height="108" rx="7" fill="#214acd"/>
+      <text y="211" font-weight="600">17.3k</text>
+      <text y="357" fill="#465d80">Fri</text>
+    </g>
+    <g text-anchor="middle" font-size="17" transform="translate(500 0)">
+      <rect x="-28" y="233" width="56" height="96" rx="7" fill="#94b3f7"/>
+      <text y="223" font-weight="600">15.4k</text>
+      <text y="357" fill="#465d80">Sat</text>
+    </g>
+    <g text-anchor="middle" font-size="17" transform="translate(584 0)">
+      <rect x="-28" y="238" width="56" height="91" rx="7" fill="#94b3f7"/>
+      <text y="228" font-weight="600">14.6k</text>
+      <text y="357" fill="#465d80">Sun</text>
+    </g>
+    <text x="706" y="123" font-size="19" font-weight="600">Suggested orders</text>
+    <text x="706" y="173" font-size="42" font-weight="700">19,057</text>
+    <text x="866" y="171" font-size="17" fill="#465d80">across 5 stores</text>
+    <g transform="translate(706 215)" font-size="17">
+      <text y="5" fill="#465d80">Store 6</text>
+      <rect x="79" y="-7" width="208" height="13" rx="6" fill="#e0ebf0"/>
+      <rect x="79" y="-7" width="208" height="13" rx="6" fill="#0e9185"/>
+      <text x="373" y="5" text-anchor="end" font-weight="600">7,030</text>
+    </g>
+    <g transform="translate(706 249)" font-size="17">
+      <text y="5" fill="#465d80">Store 2</text>
+      <rect x="79" y="-7" width="208" height="13" rx="6" fill="#e0ebf0"/>
+      <rect x="79" y="-7" width="142" height="13" rx="6" fill="#0e9185"/>
+      <text x="373" y="5" text-anchor="end" font-weight="600">4,786</text>
+    </g>
+    <g transform="translate(706 283)" font-size="17">
+      <text y="5" fill="#465d80">Store 8</text>
+      <rect x="79" y="-7" width="208" height="13" rx="6" fill="#e0ebf0"/>
+      <rect x="79" y="-7" width="79" height="13" rx="6" fill="#0e9185"/>
+      <text x="373" y="5" text-anchor="end" font-weight="600">2,657</text>
+    </g>
+    <g transform="translate(706 317)" font-size="17">
+      <text y="5" fill="#465d80">Store 5</text>
+      <rect x="79" y="-7" width="208" height="13" rx="6" fill="#e0ebf0"/>
+      <rect x="79" y="-7" width="75" height="13" rx="6" fill="#0e9185"/>
+      <text x="373" y="5" text-anchor="end" font-weight="600">2,527</text>
+    </g>
+    <g transform="translate(706 351)" font-size="17">
+      <text y="5" fill="#465d80">Store 1</text>
+      <rect x="79" y="-7" width="208" height="13" rx="6" fill="#e0ebf0"/>
+      <rect x="79" y="-7" width="61" height="13" rx="6" fill="#0e9185"/>
+      <text x="373" y="5" text-anchor="end" font-weight="600">2,057</text>
+    </g>
+  </g>
+</svg>

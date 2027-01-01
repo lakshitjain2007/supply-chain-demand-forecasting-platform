@@ -6,6 +6,12 @@ __pycache__/
 *.pyc
 
 .env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
 
 uploads/*
 model_outputs/*
